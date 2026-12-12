@@ -53,6 +53,16 @@ export default function NewItemPage() {
     }
   }
 
+  if (message) {
+    return (
+      <section className="card stack">
+        <h1>Заказ оформлен</h1>
+        <p role="status">{message}</p>
+        <button type="button" className="btn" onClick={() => window.location.assign("/account")}>Мои заказы</button>
+      </section>
+    )
+  }
+
   return (
     <>
       <h1>Новый заказ</h1>
@@ -150,7 +160,7 @@ export default function NewItemPage() {
           </select>
         </label>
         {error && <p className="form-error" role="alert">{error}</p>}
-        {message && <p className="form-message" role="status">{message} <a href="/">Мои заказы</a></p>}
+        {message && <p className="form-message" role="status">{message} <a href="/account">Мои заказы</a></p>}
         <button className="btn" disabled={saving}>
           {saving ? "Сохранение.." : "Добавить"}
         </button>

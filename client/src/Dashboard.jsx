@@ -26,7 +26,7 @@ export default function Dashboard({ user }) {
       <p>Пользователь: {user.login}</p>
       <div className="row">
         <h2>Мои заказы</h2>
-        <a href="/">Обновить список</a>
+        <a href="/account">Обновить список</a>
       </div>
 
       {loading && <p>Загрузка...</p>}
