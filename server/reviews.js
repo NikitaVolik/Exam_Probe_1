@@ -53,7 +53,7 @@ export function addReviewRoutes(app, auth) {
     }
 
     if (rows[0].status !== 'completed') {
-      return res.status(403).json({ message: "Заказ ещё не завершен" })
+      return res.status(403).json({ message: "Аренда ещё не завершена" })
     }
 
     try {

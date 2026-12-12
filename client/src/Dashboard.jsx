@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { statusLabel } from "./statuses.js";
 import Review from "./Review.jsx";
+import ItemCard from "./ItemCard.jsx";
 
 export default function Dashboard({ user }) {
   const [items, setItems] = useState([])
@@ -22,8 +23,10 @@ export default function Dashboard({ user }) {
 
   return (
     <>
-      <h1>Личный кабинет</h1>
-      <p>Пользователь: {user.login}</p>
+      <div className="row">
+        <h1>Личный кабинет</h1>
+        <p>Пользователь: {user.login}</p>
+      </div>
       <div className="row">
         <h2>Мои заказы</h2>
         <a href="/account">Обновить список</a>
@@ -36,7 +39,7 @@ export default function Dashboard({ user }) {
       )}
       <div className="grid cols-2">
         {items.map(item => (
-          <article key={item.id} className="card stack">
+          <ItemCard key={item.id} item={item}>
             <h3>{item.title}</h3>
             <p>Класс: {item.car_class}</p>
             <p>Кузов: {item.car_body}</p>
@@ -45,7 +48,7 @@ export default function Dashboard({ user }) {
             <p>Способ получения: {item.delivery_method}</p>
             <p>Статус: {statusLabel(item.status)}</p>
             <Review item={item} />
-          </article>
+          </ItemCard>
         ))}
       </div>
     </>

@@ -32,3 +32,5 @@ npm run dev
 Открой адрес, который выведет Vite. Для кода укажи экзаменационные реквзиты — Auto2027 / Demo27.
 
 [ER-диаграмма](docs/er-diagram.md)
+
+[Скриншоты](client/public/screenshots)
