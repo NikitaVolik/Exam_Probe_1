@@ -8,8 +8,8 @@ export default function AdminPage() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
-  const [sort, setSort] = useState('desc')
-  const [page, setPage] = useState(1)
+  const [carClass, setCarClass] = useState('')
+  const [startDate, setStartDate] = useState('')
   const [savingId, setSavingId] = useState(null)
 
   useEffect(() => {
@@ -24,10 +24,8 @@ export default function AdminPage() {
     }
   }, [])
 
-  const filtered = items.filter(item => !status || item.status === status).sort((a, b) => sort === 'asc' ? a.id - b.id : b.id - a.id)
-  const totalPages = Math.max(1, Math.ceil(filtered.length / 4))
-  const currentPage = Math.min(page, totalPages)
-  const visible = filtered.slice((currentPage - 1) * 4, currentPage * 4)
+  const selectedDate = startDate ? startDate.split('-').reverse().join('.') : ''
+  const filtered = items.filter(item => (!status || item.status === status) && (!carClass || item.car_class === carClass) && (!selectedDate || item.start_date === selectedDate))
 
   async function saveStatus(id, nextStatus) {
     if (savingId !== null) return
@@ -61,7 +59,6 @@ export default function AdminPage() {
             value={status}
             onChange={event => {
               setStatus(event.target.value)
-              setPage(1)
             }}
           >
             <option value="">Все статусы</option>
@@ -73,17 +70,27 @@ export default function AdminPage() {
           </select>
         </label>
         <label className="field">
-          <span>Порядок заказов</span>
+          <span>Фильтр по классу машины</span>
           <select
-            value={sort}
+            value={carClass}
             onChange={event => {
-              setSort(event.target.value)
-              setPage(1)
+              setCarClass(event.target.value)
             }}
           >
-            <option value="desc">Сначала новые</option>
-            <option value="asc">Сначала старые</option>
+            <option value="">Все классы машины</option>
+            <option value="Эконом">Эконом</option>
+            <option value="Комфорт">Комфорт</option>
+            <option value="Бизнес">Бизнес</option>
           </select>
+        </label>
+        <label className="field">
+          <span>Фильтр по дате</span>
+          <input
+            value={startDate}
+            onChange={event => {
+              setStartDate(event.target.value)
+            }}
+          />
         </label>
         <a href="/admin">Обновить список</a>
       </div>
@@ -104,7 +111,7 @@ export default function AdminPage() {
       )}
 
       <div className="grid cols-2">
-        {visible.map(item => (
+        {filtered.map(item => (
           <article className="card stack" key={item.id}>
             <h2>Заказ № {item.id}</h2>
             <h3>{item.title}</h3>
@@ -114,35 +121,26 @@ export default function AdminPage() {
             <p>Дата начала аренды: {item.start_date}</p>
             <p>Время начала аренды: {item.start_time}</p>
             <p>Способ получения: {item.delivery_method}</p>
-            <label className="field">
+            <div className="stack">
               <span>Статус (сохраняется сразу)</span>
-              <select
-                value={item.status}
-                disabled={savingId !== null}
-                onChange={event => saveStatus(item.id, event.target.value)}
-              >
-                {statuses.map(status => (
-                  <option key={status.value} value={status.value}>
-                    {status.label}
-                  </option>
+              <div className="status-options" role="group" aria-label={'Статус заказа № ' + item.id}>
+                {statuses.map(option => (
+                  <button
+                    type="button"
+                    className="status-option"
+                    key={option.value}
+                    aria-pressed={option.value === item.status}
+                    disabled={savingId !== null || option.value === item.status}
+                    onClick={() => saveStatus(item.id, option.value)}
+                  >
+                    {option.label}
+                  </button>
                 ))}
-              </select>
-            </label>
+              </div>
+            </div>
           </article>
         ))}
       </div>
-
-      <nav className="row" aria-label="Страницы заказов">
-        <button className="btn" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>
-          Назад
-        </button>
-
-        <span>{currentPage} / {totalPages}</span>
-
-        <button className="btn" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>
-          Вперёд
-        </button>
-      </nav>
     </>
   )
 }
