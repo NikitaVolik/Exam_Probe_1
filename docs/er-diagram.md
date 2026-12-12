@@ -15,8 +15,8 @@ erDiagram
         int id PK
         int user_id FK
         varchar(150) title
-        varchar(150) class
-        varchar(150) body
+        varchar(150) car_class
+        varchar(150) car_body
         varchar(10) start_date
         varchar(5) start_time
         varchar(150) delivery_method

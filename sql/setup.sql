@@ -1,4 +1,3 @@
--- Выполняй в новой отдельной учебной базе.
 CREATE DATABASE IF NOT EXISTS exam_auto_cars
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
@@ -19,8 +18,8 @@ CREATE TABLE IF NOT EXISTS items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   title VARCHAR(150) NOT NULL,
-  class VARCHAR(150) NOT NULL,
-  body VARCHAR(150) NOT NULL,
+  car_class VARCHAR(150) NOT NULL,
+  car_body VARCHAR(150) NOT NULL,
   start_date VARCHAR(10) NOT NULL,
   start_time VARCHAR(5) NOT NULL,
   delivery_method VARCHAR(150) NOT NULL,
